@@ -22,6 +22,12 @@ laptops = [
     ["L003", "HP Pavilion Plus 14", AVAILABLE, ""],
 ]
 
+def count_available(items):
+    count = 0
+    for item in items:
+        if item[2] == "Yes":
+            count = count + 1
+    return count
 
 def print_header(message):
     print("")
@@ -40,6 +46,7 @@ def menu():
         print("2. Display available items")
         print("3. Loan item")
         print("4. Return item")
+        print("5. Show how many items are available")
         print("0. Quit")
 
         choice = int(input("Enter your choice >"))
@@ -174,6 +181,11 @@ def go():
 
         elif choice == 4:
             return_item()
+
+
+        elif x == 5:
+            print("Cameras available:", count_available(c))
+            print("Laptops available:", count_available(l))
 
         else:
             print("Invalid choice.")
