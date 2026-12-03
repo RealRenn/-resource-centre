@@ -22,7 +22,12 @@ l = [
     ["L003", "HP Pavilion Plus 14", AVAILABLE, ""],
 ]
 
-
+def print_header(message):
+    print("")
+    print("==============================================")
+    print(message)
+    print("==============================================")
+    
 def menu():
     choice = -1
     # Valid choices are 0 to 5 (0 = Quit)
@@ -41,14 +46,11 @@ def menu():
 
 
 def go():
-    x = menu()
-    while x != 0:
+    choice = menu()
+    while choice != 0:
 
-        if x == 1:
-            print("")
-            print("==============================================")
-            print("Add an item")
-            print("==============================================")
+        if choice == 1:
+            print_header("Add an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -66,7 +68,7 @@ def go():
             else:
                 print("Invalid item type.")
 
-        elif x == 2:
+        elif choice == 2:
             print("")
             print("==============================================")
             print("Display available items")
@@ -78,7 +80,7 @@ def go():
                 if i[2] == AVAILABLE:
                     print(i[0], i[1])
 
-        elif x == 3:
+        elif choice == 3:
             print("")
             print("==============================================")
             print("Loan an item")
@@ -114,7 +116,7 @@ def go():
             else:
                 print("Invalid item type.")
 
-        elif x == 4:
+        elif choice == 4:
             print("")
             print("==============================================")
             print("Return an item")
@@ -143,7 +145,7 @@ def go():
         else:
             print("Invalid choice.")
 
-        x = menu()
+        choice = menu()
 
     print("Good bye.")
 
